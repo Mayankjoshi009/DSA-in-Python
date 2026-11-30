@@ -7,3 +7,4 @@ matrix = [[1, 2, 3, 4],
 
 rows = len(matrix)
 cols = len(matrix[0])
+
