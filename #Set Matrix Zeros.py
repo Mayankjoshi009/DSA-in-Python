@@ -1,19 +1,45 @@
 #Set Matrix Zeros
 
+
 matrix = [[1, 2, 3, 4],
           [5, 0, 7, 8],
           [9, 10, 11, 12],
           [13, 14, 0, 16]]
 
 
-
-def mark_infinity(matrix,row,col):
+def mark_infinity(matrix, row, col):
     rows = len(matrix)
     cols = len(matrix[0])
-    for i in (0,rows):
-        if matrix[i][col]!=0:
-            matrix[i][col]=float("inf")
-    for j in range (0,cols):
-        if matrix [row][j]!=0:
-            matrix[row][j]=float("inf")
-                
+
+    # mark the whole column (skip original zeros)
+    for i in range(rows):
+        if matrix[i][col] != 0:
+            matrix[i][col] = float("inf")
+
+    # mark the whole row (skip original zeros)
+    for j in range(cols):
+        if matrix[row][j] != 0:
+            matrix[row][j] = float("inf")
+
+
+def setzeros(matrix):
+    rows = len(matrix)
+    cols = len(matrix[0])
+
+    # Step 1: for every original zero, mark its row and column
+    for i in range(rows):
+        for j in range(cols):
+            if matrix[i][j] == 0:
+                mark_infinity(matrix, i, j)
+
+    # Step 2: convert all inf to 0
+    for i in range(rows):
+        for j in range(cols):
+            if matrix[i][j] == float("inf"):
+                matrix[i][j] = 0
+
+
+setzeros(matrix)
+
+for row in matrix:
+    print(*row)
