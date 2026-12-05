@@ -3,8 +3,8 @@
 
 matrix = [[1, 2, 3, 4],
           [5, 0, 7, 8],
-          [9, 10, 11, 12],
-          [13, 14, 0, 16]]
+          [9, 10, 0, 12],
+          [13, 14, 4, 16]]
 
 
 def mark_infinity(matrix, row, col):
@@ -49,8 +49,31 @@ for row in matrix:
 
 # Optimized Approach
 
-r = len(matrix) 
-c = len(matrix[0])
+def set_zeroes(matrix):
+    r = len(matrix)
+    c = len(matrix[0])
 
-row_track = [0 for _ in range(r)]
-col_track = [0 for _ in range(c)]
+    row_track = [0 for _ in range(r)]
+    col_track = [0 for _ in range(c)]
+
+    for i in range(r):
+        for j in range(c):
+            if matrix[i][j] == 0:
+                row_track[i] = -1
+                col_track[j] = -1
+
+    for i in range(r):
+        for j in range(c):
+            if row_track[i] == -1 or col_track[j] == -1:
+                matrix[i][j] = 0
+
+    print("After setting zeros in the matrix:")
+    for row in matrix:
+        print(row)
+
+matrix = [[1, 2, 3, 4],
+          [5, 0, 7, 8],
+          [9, 10, 0, 12],
+          [13, 14, 4, 16]]
+
+set_zeroes(matrix)
