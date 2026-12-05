@@ -77,3 +77,6 @@ matrix = [[1, 2, 3, 4],
           [13, 14, 4, 16]]
 
 set_zeroes(matrix)
+
+# Time Complexity: O(m*n) where m is the number of rows and n is the number of columns
+# Space Complexity: O(m+n) where m is the number of rows and n is the number of columns
