@@ -49,5 +49,8 @@ for row in matrix:
 
 # Optimized Approach
 
+r = len(matrix) 
+c = len(matrix[0])
 
-    
+row_track = [0 for _ in range(r)]
+col_track = [0 for _ in range(c)]
