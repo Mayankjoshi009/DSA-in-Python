@@ -44,5 +44,10 @@ setzeros(matrix)
 for row in matrix:
     print(*row)
     
-    
+# Time Complexity: O(m*n) where m is the number of rows and n is the number of columns
+# Space Complexity: O(1) as we are modifying the matrix in place
+
+# Optimized Approach
+
+
     
